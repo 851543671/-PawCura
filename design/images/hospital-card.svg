@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220" role="img" aria-label="Pet hospital">
+  <defs>
+    <linearGradient id="sky" x1="18" y1="24" x2="304" y2="202" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCEBFF"/>
+      <stop offset="1" stop-color="#EAF8F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="288" height="188" rx="28" fill="url(#sky)"/>
+  <rect x="74" y="72" width="168" height="108" rx="18" fill="#fff"/>
+  <rect x="101" y="108" width="35" height="72" rx="8" fill="#BDEED6"/>
+  <rect x="151" y="108" width="35" height="72" rx="8" fill="#BDEED6"/>
+  <rect x="199" y="108" width="21" height="72" rx="8" fill="#BDEED6"/>
+  <path d="M135 73h46V50h-46v23Z" fill="#12A36B"/>
+  <path d="M149 61h18M158 52v18" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M67 180h184" stroke="#123C32" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="252" cy="61" r="17" fill="#F7B84B"/>
+</svg>

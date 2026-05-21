@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="stack">
+    <view class="profile-header">
+      <view class="row">
+        <view class="row-start">
+          <image class="avatar" src="/design/images/cat-avatar.svg" mode="aspectFill" />
+          <view class="stack-sm">
+            <text class="title-lg">你好，林林</text>
+            <text class="body-copy">已管理 {{pets.length}} 只宠物</text>
+          </view>
+        </view>
+        <view class="arrow"></view>
+      </view>
+    </view>
+
+    <view class="stack-sm">
+      <view class="row">
+        <text class="title-md">宠物管理</text>
+        <button class="pill active" bindtap="addPet">添加</button>
+      </view>
+      <view class="record pet-manage-card" wx:for="{{pets}}" wx:key="id" data-id="{{item.id}}" bindtap="switchPet">
+        <image class="avatar sm" src="{{item.avatar}}" mode="aspectFill" />
+        <view>
+          <view class="row">
+            <text class="record-title single-line">{{item.name}}</text>
+            <text class="pill {{item.id === currentPet.id ? 'active' : ''}}">{{item.id === currentPet.id ? '当前' : '切换'}}</text>
+          </view>
+          <text class="record-copy">{{item.breed}} · {{item.ageText}} · {{item.weightKg}}kg</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="stack-sm">
+      <view class="setting-row" bindtap="showPrivacy">
+        <text>隐私协议与授权</text>
+        <view class="arrow"></view>
+      </view>
+      <view class="setting-row" data-url="/pages/records/records" bindtap="goPage">
+        <text>AI 建议保存历史</text>
+        <view class="arrow"></view>
+      </view>
+      <view class="setting-row" bindtap="showDisclaimer">
+        <text>AI 免责声明</text>
+        <view class="arrow"></view>
+      </view>
+      <view class="setting-row" bindtap="contactService">
+        <text>联系客服</text>
+        <view class="arrow"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-tabs">
+    <view class="tab-item" data-url="/pages/home/home" bindtap="switchMain">
+      <view class="tab-icon">首</view>
+      <text>首页</text>
+    </view>
+    <view class="tab-item" data-url="/pages/ai-chat/ai-chat" bindtap="switchMain">
+      <view class="tab-icon">AI</view>
+      <text>AI</text>
+    </view>
+    <view class="tab-item" data-url="/pages/records/records" bindtap="switchMain">
+      <view class="tab-icon">记</view>
+      <text>记录</text>
+    </view>
+    <view class="tab-item active">
+      <view class="tab-icon">我</view>
+      <text>我的</text>
+    </view>
+  </view>
+</view>

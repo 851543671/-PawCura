@@ -1,0 +1,38 @@
+<view class="page tight login-page">
+  <view class="stack login-content">
+    <view class="hero-card">
+      <image src="/design/images/hero-pets.svg" mode="aspectFit" />
+    </view>
+
+    <view class="stack-sm">
+      <text class="title-xl">专门给猫狗用的 AI 健康与饮食助手</text>
+      <text class="body-copy">可以问宠物健康问题，也可以查食物能不能吃、怎么喂更合适。</text>
+    </view>
+
+    <view class="metric-row">
+      <view class="metric">
+        <text class="strong">AI</text>
+        <text class="label">健康参考</text>
+      </view>
+      <view class="metric">
+        <text class="strong">食物</text>
+        <text class="label">营养建议</text>
+      </view>
+      <view class="metric">
+        <text class="strong">历史</text>
+        <text class="label">保存建议</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom">
+    <view class="agree" bindtap="toggleAgree">
+      <view class="check {{agreed ? 'checked' : ''}}"></view>
+      <text>我已阅读并同意《用户协议》和《隐私政策》，授权用于宠物健康与饮食参考。</text>
+    </view>
+    <button class="btn {{agreed ? '' : 'disabled'}}" bindtap="handleLogin">
+      <text class="wechat-dot">微</text>
+      <text>微信授权登录</text>
+    </button>
+  </view>
+</view>

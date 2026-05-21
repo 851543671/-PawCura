@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>医爪 PawCura V1 小程序 UI 设计稿</title>
+  <style>
+    :root {
+      --green-900: #0a3d32;
+      --green-800: #0b6548;
+      --green-700: #0b8f63;
+      --green-600: #12a36b;
+      --green-500: #19bc7a;
+      --green-100: #eaf8f0;
+      --green-50: #f6fbf7;
+      --ink: #172723;
+      --muted: #65736e;
+      --line: #dce8e1;
+      --white: #ffffff;
+      --cream: #faf7ef;
+      --blue: #3984ff;
+      --blue-50: #eef4ff;
+      --amber: #f7b84b;
+      --amber-50: #fff6df;
+      --coral: #ef6a61;
+      --coral-50: #fff0ed;
+      --shadow: 0 24px 60px rgba(15, 63, 49, .16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, #f0fbf5 0%, #f7f7ef 48%, #eef4ff 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .board {
+      width: min-content;
+      min-width: 100%;
+      padding: 42px 42px 56px;
+    }
+
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 32px;
+      align-items: flex-end;
+      max-width: 2078px;
+      margin: 0 auto 32px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .brand-lockup img {
+      width: 220px;
+      height: auto;
+      display: block;
+    }
+
+    .board h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.18;
+      color: var(--green-900);
+      font-weight: 900;
+    }
+
+    .board-note {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 8px 0 0;
+    }
+
+    .palette {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(10,61,50,.08);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(15, 63, 49, .08);
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(10,61,50,.08);
+    }
+
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 390px);
+      gap: 32px;
+      width: 2078px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .screen {
+      display: grid;
+      gap: 12px;
+    }
+
+    .screen-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--green-900);
+      font-size: 15px;
+      font-weight: 800;
+      padding: 0 8px;
+    }
+
+    .screen-title span:last-child {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      padding: 8px;
+      border-radius: 32px;
+      background: #101b18;
+      box-shadow: var(--shadow);
+    }
+
+    .viewport {
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border-radius: 26px;
+      background: var(--green-50);
+      position: relative;
+    }
+
+    .status-bar {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green-900);
+      background: rgba(246,251,247,.92);
+    }
+
+    .signal {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--green-900);
+    }
+
+    .battery {
+      width: 22px;
+      height: 10px;
+      border: 1.7px solid currentColor;
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .battery::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 2px;
+      width: 2px;
+      height: 4px;
+      border-radius: 1px;
+      background: currentColor;
+    }
+
+    .battery::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 14px;
+      height: 4px;
+      border-radius: 1px;
+      background: currentColor;
+    }
+
+    .wx-bar {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: rgba(246,251,247,.92);
+      border-bottom: 1px solid rgba(10,61,50,.06);
+      color: var(--green-900);
+      font-weight: 900;
+    }
+
+    .wx-title {
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .wx-actions {
+      width: 74px;
+      height: 30px;
+      border-radius: 17px;
+      border: 1px solid rgba(10,61,50,.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--green-900);
+      background: rgba(255,255,255,.78);
+    }
+
+    .wx-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 8px 0 0 currentColor, 16px 0 0 currentColor;
+    }
+
+    .back {
+      width: 30px;
+      height: 30px;
+      border-radius: 15px;
+      border: 1px solid rgba(10,61,50,.12);
+      position: relative;
+      background: rgba(255,255,255,.72);
+    }
+
+    .back::before {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-left: 2px solid var(--green-900);
+      border-bottom: 2px solid var(--green-900);
+      transform: rotate(45deg);
+      left: 11px;
+      top: 9px;
+    }
+
+    .page {
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .page.compact {
+      gap: 10px;
+    }
+
+    .scroll-page {
+      overflow: auto;
+      scrollbar-width: none;
+      padding-bottom: 84px;
+    }
+
+    .scroll-page::-webkit-scrollbar {
+      display: none;
+    }
+
+    .title-xl {
+      font-size: 28px;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--green-900);
+      font-weight: 900;
+    }
+
+    .title-lg {
+      font-size: 22px;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--green-900);
+      font-weight: 900;
+    }
+
+    .title-md {
+      font-size: 17px;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--green-900);
+      font-weight: 900;
+    }
+
+    .body-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .fine-print {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .hero-card {
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--green-100), var(--cream) 62%, var(--blue-50));
+      border: 1px solid rgba(10,61,50,.08);
+      overflow: hidden;
+      padding: 12px 14px 0;
+    }
+
+    .hero-card img {
+      width: 100%;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: rgba(255,255,255,.94);
+      border: 1px solid rgba(10,61,50,.08);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(21,91,65,.06);
+    }
+
+    .card-pad {
+      padding: 14px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stack-tight {
+      display: grid;
+      gap: 6px;
+    }
+
+    .btn {
+      height: 62px;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 18px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, var(--green-600), var(--green-800));
+      box-shadow: 0 14px 26px rgba(18,163,107,.24);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--green-800);
+      box-shadow: none;
+      border: 1px solid rgba(10,61,50,.12);
+    }
+
+    .btn.coral {
+      background: linear-gradient(135deg, #f27d71, #d84542);
+      box-shadow: 0 14px 26px rgba(239,106,97,.18);
+    }
+
+    .result-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .result-actions .primary-cta {
+      box-shadow: 0 18px 32px rgba(18,163,107,.3);
+    }
+
+    .wechat-mark {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #fff;
+      position: relative;
+    }
+
+    .wechat-mark::before,
+    .wechat-mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: var(--green-700);
+    }
+
+    .wechat-mark::before {
+      width: 8px;
+      height: 8px;
+      left: 4px;
+      top: 6px;
+    }
+
+    .wechat-mark::after {
+      width: 6px;
+      height: 6px;
+      right: 4px;
+      top: 9px;
+    }
+
+    .agree {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .check {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: var(--green-600);
+      position: relative;
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+
+    .check::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 4px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg);
+      left: 5px;
+      top: 5px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      min-height: 30px;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(10,61,50,.1);
+      color: var(--green-800);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      color: #fff;
+      border-color: transparent;
+      background: var(--green-700);
+    }
+
+    .pill.warn {
+      color: #9a4d04;
+      background: var(--amber-50);
+      border-color: rgba(247,184,75,.35);
+    }
+
+    .pill.danger {
+      color: #a63a35;
+      background: var(--coral-50);
+      border-color: rgba(239,106,97,.35);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      min-height: 54px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid rgba(10,61,50,.1);
+      padding: 9px 11px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .field span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .field strong {
+      font-size: 14px;
+      color: var(--green-900);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .avatar-upload {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-upload img,
+    .pet-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 18px rgba(10,61,50,.12);
+    }
+
+    .progress {
+      height: 7px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(10,61,50,.08);
+    }
+
+    .progress span {
+      display: block;
+      width: 64%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-600), var(--amber));
+    }
+
+    .pet-card {
+      padding: 14px;
+      background:
+        radial-gradient(circle at 88% 16%, rgba(247,184,75,.2), transparent 28%),
+        linear-gradient(135deg, #fff, #edfbf3);
+      border: 1px solid rgba(10,61,50,.08);
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(21,91,65,.08);
+    }
+
+    .health-score {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--green-600) 0 76%, #e3eee7 76% 100%);
+      position: relative;
+    }
+
+    .health-score::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .health-score strong {
+      position: relative;
+      z-index: 1;
+      color: var(--green-900);
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick {
+      min-height: 84px;
+      display: grid;
+      gap: 8px;
+      align-content: center;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid rgba(10,61,50,.08);
+      border-radius: 8px;
+    }
+
+    .quick strong {
+      font-size: 14px;
+      color: var(--green-900);
+    }
+
+    .quick span:last-child {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .mini-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: var(--green-100);
+      overflow: hidden;
+    }
+
+    .mini-icon.ai::before {
+      content: "AI";
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--green-800);
+    }
+
+    .mini-icon.camera::before {
+      content: "";
+      width: 18px;
+      height: 13px;
+      border: 2px solid var(--green-800);
+      border-radius: 4px;
+    }
+
+    .mini-icon.camera::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border: 2px solid var(--green-800);
+      border-radius: 50%;
+    }
+
+    .mini-icon.album::before {
+      content: "";
+      width: 18px;
+      height: 15px;
+      border: 2px solid var(--green-800);
+      border-radius: 4px;
+    }
+
+    .mini-icon.album::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 6px;
+      border-left: 2px solid var(--green-800);
+      border-bottom: 2px solid var(--green-800);
+      transform: rotate(-45deg);
+      left: 12px;
+      top: 14px;
+    }
+
+    .mini-icon.food::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--green-800);
+      border-radius: 50%;
+    }
+
+    .mini-icon.food::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 18px;
+      right: 8px;
+      top: 8px;
+      background: var(--green-800);
+      border-radius: 2px;
+    }
+
+    .mini-icon.record::before {
+      content: "";
+      width: 15px;
+      height: 18px;
+      border: 2px solid var(--green-800);
+      border-radius: 4px;
+    }
+
+    .mini-icon.record::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 2px;
+      background: var(--green-800);
+      top: 13px;
+      left: 13px;
+      box-shadow: 0 5px 0 var(--green-800);
+    }
+
+    .reminder {
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid rgba(10,61,50,.08);
+    }
+
+    .date-block {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: var(--amber-50);
+      color: #8b5206;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .tabbar {
+      height: 64px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(255,255,255,.96);
+      border-top: 1px solid rgba(10,61,50,.08);
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 7px 12px 8px;
+    }
+
+    .tabbar div {
+      display: grid;
+      place-items: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .tabbar div.active {
+      color: var(--green-700);
+    }
+
+    .nav-icon {
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      border: 2px solid currentColor;
+      position: relative;
+    }
+
+    .nav-icon.home {
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+
+    .nav-icon.home::before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      border-left: 2px solid currentColor;
+      border-top: 2px solid currentColor;
+      top: 3px;
+      left: 4px;
+      background: transparent;
+    }
+
+    .nav-icon.ai::before {
+      content: "AI";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    .nav-icon.record::before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 2px;
+      background: currentColor;
+      top: 7px;
+      left: 5px;
+      box-shadow: 0 5px 0 currentColor;
+    }
+
+    .nav-icon.me {
+      border-radius: 50%;
+    }
+
+    .nav-icon.me::before {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      top: 4px;
+      left: 6px;
+      box-shadow: 0 9px 0 3px currentColor;
+    }
+
+    .chat-card {
+      padding: 12px;
+      display: grid;
+      gap: 9px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid rgba(10,61,50,.08);
+    }
+
+    .chat-page {
+      gap: 10px;
+    }
+
+    .consult-card.card-pad {
+      min-height: 62px;
+      padding: 8px 10px;
+    }
+
+    .consult-card .row {
+      gap: 9px;
+    }
+
+    .consult-card .pet-avatar {
+      width: 46px;
+      height: 46px;
+      border-width: 2px;
+    }
+
+    .consult-card .title-md {
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .consult-card .fine-print {
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+
+    .chat-page .chat-card {
+      flex: 1;
+      min-height: 468px;
+      align-content: start;
+      gap: 11px;
+      padding: 14px;
+      background: linear-gradient(180deg, #fff 0%, #f0faf5 100%);
+      box-shadow: inset 0 0 0 1px rgba(155,183,154,.12);
+    }
+
+    .chat-page .input-bar {
+      margin-top: 0;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .bubble.user {
+      justify-self: end;
+      color: #fff;
+      background: var(--green-700);
+    }
+
+    .bubble.ai {
+      justify-self: start;
+      color: var(--green-900);
+      background: var(--green-100);
+    }
+
+    .input-bar {
+      height: 48px;
+      display: grid;
+      grid-template-columns: 1fr 42px;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid rgba(10,61,50,.08);
+      margin-top: auto;
+    }
+
+    .input-placeholder {
+      padding: 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .send {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--green-700);
+      position: relative;
+    }
+
+    .send::before {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-left: 13px solid #fff;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      left: 13px;
+      top: 10px;
+    }
+
+    .risk-card {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(10,61,50,.08);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(247,184,75,.26), transparent 28%),
+        #fff;
+    }
+
+    .risk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .risk-badge {
+      min-width: 82px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .risk-badge.low {
+      background: var(--green-700);
+    }
+
+    .risk-badge.medium {
+      background: var(--amber);
+      color: #4d3100;
+    }
+
+    .risk-badge.high {
+      background: var(--coral);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-list li {
+      display: grid;
+      grid-template-columns: 7px 1fr;
+      gap: 8px;
+      color: var(--green-900);
+      font-size: 13px;
+      line-height: 1.48;
+    }
+
+    .info-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-600);
+      margin-top: 7px;
+    }
+
+    .disclaimer {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px dashed rgba(10,61,50,.18);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .photo-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid rgba(10,61,50,.08);
+      background: #fff;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      display: block;
+    }
+
+    .photo-state {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.88);
+      color: var(--green-800);
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid rgba(10,61,50,.08);
+    }
+
+    .textarea {
+      min-height: 72px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid rgba(10,61,50,.08);
+      padding: 11px;
+      color: var(--green-900);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .record {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 10px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid rgba(10,61,50,.08);
+      border-radius: 8px;
+    }
+
+    .record-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--green-100);
+      display: grid;
+      place-items: center;
+      color: var(--green-800);
+      font-weight: 900;
+      font-size: 11px;
+    }
+
+    .record h3 {
+      margin: 0;
+      color: var(--green-900);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .record p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .recommend-section {
+      display: grid;
+      gap: 10px;
+    }
+
+    .recommend-card {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid rgba(10,61,50,.08);
+      border-radius: 8px;
+    }
+
+    .recommend-thumb {
+      width: 76px;
+      height: 76px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--green-100);
+    }
+
+    .recommend-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .recommend-copy {
+      min-width: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .recommend-copy h3 {
+      margin: 0;
+      color: var(--green-900);
+      font-size: 14px;
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .recommend-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .metric {
+      padding: 10px 8px;
+      background: #fff;
+      border: 1px solid rgba(10,61,50,.08);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--green-900);
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .profile-header {
+      padding: 16px;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(57,132,255,.16), transparent 24%),
+        linear-gradient(135deg, #fff, var(--green-100));
+      border: 1px solid rgba(10,61,50,.08);
+    }
+
+    .pet-manage-card {
+      grid-template-columns: 54px 1fr;
+      align-items: center;
+      min-height: 78px;
+    }
+
+    .pet-manage-card .pet-avatar {
+      width: 54px;
+      height: 54px;
+      border-width: 2px;
+    }
+
+    .pet-manage-card > div {
+      min-width: 0;
+    }
+
+    .pet-manage-card .row {
+      min-width: 0;
+    }
+
+    .pet-manage-card h3,
+    .pet-manage-card p {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .setting-row {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid rgba(10,61,50,.08);
+      color: var(--green-900);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .arrow {
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--muted);
+      border-top: 2px solid var(--muted);
+      transform: rotate(45deg);
+      flex: 0 0 auto;
+    }
+
+    .safe-bottom {
+      margin-top: auto;
+      display: grid;
+      gap: 10px;
+      padding-bottom: 6px;
+    }
+
+    .food-hero {
+      padding: 14px;
+      background:
+        radial-gradient(circle at 90% 20%, rgba(239,106,97,.16), transparent 26%),
+        #fff;
+      border-radius: 8px;
+      border: 1px solid rgba(10,61,50,.08);
+    }
+
+    .search-box {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--green-50);
+      border: 1px solid rgba(10,61,50,.08);
+      color: var(--green-900);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .search-lens {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--green-700);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .search-lens::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 2px;
+      background: var(--green-700);
+      transform: rotate(45deg);
+      right: -6px;
+      bottom: -4px;
+      border-radius: 2px;
+    }
+
+    .danger-panel {
+      padding: 13px;
+      border-radius: 8px;
+      background: var(--coral-50);
+      border: 1px solid rgba(239,106,97,.3);
+    }
+
+    .danger-panel h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: #9a312d;
+    }
+
+    .danger-panel .body-copy {
+      margin-top: 12px;
+    }
+
+    .photo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .photo-action {
+      min-height: 58px;
+      display: grid;
+      place-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid rgba(10,61,50,.08);
+      border-radius: 8px;
+      color: var(--green-800);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .photo-action .mini-icon {
+      width: 30px;
+      height: 30px;
+    }
+
+    .photo-action .mini-icon.camera::before {
+      width: 15px;
+      height: 11px;
+      border-width: 2px;
+    }
+
+    .photo-action .mini-icon.camera::after {
+      width: 5px;
+      height: 5px;
+      border-width: 2px;
+    }
+
+    .photo-action .mini-icon.album::before {
+      width: 15px;
+      height: 13px;
+    }
+
+    .photo-action .mini-icon.album::after {
+      width: 7px;
+      height: 5px;
+      left: 12px;
+      top: 13px;
+    }
+
+    @media (max-width: 2140px) {
+      .board {
+        width: auto;
+        min-width: 0;
+      }
+
+      .board-header,
+      .mockup-grid {
+        width: auto;
+        max-width: 1640px;
+      }
+
+      .mockup-grid {
+        grid-template-columns: repeat(4, 390px);
+      }
+    }
+
+    @media (max-width: 1660px) {
+      .mockup-grid {
+        grid-template-columns: repeat(3, 390px);
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .mockup-grid {
+        grid-template-columns: repeat(2, 390px);
+      }
+
+      .board-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .board {
+        padding: 24px 12px 32px;
+      }
+
+      .mockup-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .phone {
+        width: 360px;
+        height: 779px;
+      }
+
+      .brand-lockup {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .palette {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="board-header">
+      <div class="brand-lockup">
+        <img src="images/logo-pawcura.svg" alt="医爪 PawCura 品牌标识">
+        <div>
+          <h1>医爪 PawCura V1 小程序 UI 终稿</h1>
+          <p class="board-note">基于 PRD 的 C 端核心闭环设计：宠物档案、AI 风险分级、皮肤拍照初筛、健康记录和医生/医院轻推荐。主色为医疗感绿色，辅以琥珀、珊瑚和蓝色区分提醒、风险与信息层级。</p>
+        </div>
+      </div>
+      <div class="palette" aria-label="设计色板">
+        <span class="swatch" style="background:#0a3d32"></span>
+        <span class="swatch" style="background:#12a36b"></span>
+        <span class="swatch" style="background:#eaf8f0"></span>
+        <span class="swatch" style="background:#f7b84b"></span>
+        <span class="swatch" style="background:#ef6a61"></span>
+        <span class="swatch" style="background:#3984ff"></span>
+      </div>
+    </header>
+
+    <section class="mockup-grid" aria-label="小程序高保真 UI 页面">
+      <article class="screen">
+        <div class="screen-title"><span>01 登录授权</span><span>P0</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="wx-title">医爪 PawCura</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page">
+              <div class="hero-card">
+                <img src="images/hero-pets.svg" alt="猫狗健康管家插画">
+              </div>
+              <div class="stack">
+                <h2 class="title-xl">给毛孩子建一份长期健康档案</h2>
+                <p class="body-copy">AI 先帮你判断风险高低，重要情况再引导你咨询医生或线下就医。</p>
+              </div>
+              <div class="metric-row">
+                <div class="metric"><strong>3级</strong><span>风险分级</span></div>
+                <div class="metric"><strong>2步</strong><span>拍照初筛</span></div>
+                <div class="metric"><strong>长期</strong><span>健康记录</span></div>
+              </div>
+              <div class="safe-bottom">
+                <label class="agree"><span class="check"></span><span>我已阅读并同意《用户协议》和《隐私政策》，授权用于宠物健康管理和就医前参考。</span></label>
+                <button class="btn"><span class="wechat-mark"></span>微信授权登录</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-title"><span>02 创建宠物档案</span><span>P0</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="back" aria-hidden="true"></span><span class="wx-title">创建宠物档案</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page compact">
+              <div class="stack-tight">
+                <p class="fine-print">第 1 步 / 共 2 步</p>
+                <div class="progress"><span></span></div>
+                <h2 class="title-lg">先认识一下你的宠物</h2>
+              </div>
+              <div class="avatar-upload card card-pad">
+                <img src="images/dog-avatar.svg" alt="狗狗头像">
+                <div class="stack-tight">
+                  <h3 class="title-md">汤圆</h3>
+                  <p class="body-copy">头像会用于首页、问答和健康记录。</p>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill active">狗狗</span>
+                <span class="pill">猫咪</span>
+              </div>
+              <div class="form-grid">
+                <div class="field"><span>昵称</span><strong>汤圆</strong></div>
+                <div class="field"><span>品种</span><strong>柯基</strong></div>
+                <div class="field"><span>性别</span><strong>男孩</strong></div>
+                <div class="field"><span>年龄</span><strong>3 岁</strong></div>
+                <div class="field"><span>体重</span><strong>8.2 kg</strong></div>
+                <div class="field"><span>绝育</span><strong>已绝育</strong></div>
+              </div>
+              <div class="card card-pad stack-tight">
+                <h3 class="title-md">医疗信息</h3>
+                <div class="pill-row">
+                  <span class="pill active">疫苗今年已完成</span>
+                  <span class="pill">驱虫 2 月前</span>
+                  <span class="pill warn">鸡肉轻微过敏</span>
+                </div>
+              </div>
+              <div class="safe-bottom">
+                <button class="btn">保存并进入首页</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-title"><span>03 首页</span><span>P0</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="wx-title">医爪 PawCura</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page scroll-page">
+              <div class="row">
+                <div>
+                  <p class="fine-print">早上好，今天也要安心养宠</p>
+                  <h2 class="title-lg">汤圆的健康看板</h2>
+                </div>
+                <img class="pet-avatar" src="images/dog-avatar.svg" alt="汤圆头像">
+              </div>
+              <div class="pet-card">
+                <div class="row">
+                  <div class="stack-tight">
+                    <h3 class="title-md">汤圆 · 柯基</h3>
+                    <p class="body-copy">3 岁 · 8.2kg · 已绝育</p>
+                    <div class="pill-row">
+                      <span class="pill active">状态稳定</span>
+                      <span class="pill warn">下周驱虫</span>
+                    </div>
+                  </div>
+                  <div class="health-score"><strong>76</strong></div>
+                </div>
+              </div>
+              <div class="quick-grid">
+                <div class="quick"><span class="mini-icon ai"></span><strong>AI 问问</strong><span>症状、护理、喂养先分级</span></div>
+                <div class="quick"><span class="mini-icon camera"></span><strong>皮肤拍照</strong><span>上传局部照片做初筛</span></div>
+                <div class="quick"><span class="mini-icon food"></span><strong>食品搭配</strong><span>判断食物是否适合</span></div>
+                <div class="quick"><span class="mini-icon record"></span><strong>健康记录</strong><span>查看历史变化</span></div>
+              </div>
+              <div class="stack-tight">
+                <div class="row"><h3 class="title-md">健康提醒</h3><span class="pill">全部</span></div>
+                <div class="reminder">
+                  <div class="date-block">05<br>27</div>
+                  <div><h3 class="title-md">体外驱虫提醒</h3><p class="fine-print">上次记录距今 56 天</p></div>
+                  <span class="arrow"></span>
+                </div>
+              </div>
+              <div class="stack-tight">
+                <div class="row"><h3 class="title-md">最近记录</h3><span class="pill">去查看</span></div>
+                <div class="record">
+                  <div class="record-icon">AI</div>
+                  <div><h3>耳朵频繁抓挠</h3><p>中风险 · 已建议 24 小时内咨询医生</p></div>
+                </div>
+              </div>
+            </div>
+            <nav class="tabbar">
+              <div class="active"><span class="nav-icon home"></span><span>首页</span></div>
+              <div><span class="nav-icon ai"></span><span>AI</span></div>
+              <div><span class="nav-icon record"></span><span>记录</span></div>
+              <div><span class="nav-icon me"></span><span>我的</span></div>
+            </nav>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-title"><span>04 AI 问答</span><span>P0</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="back" aria-hidden="true"></span><span class="wx-title">AI 健康问问</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page chat-page">
+              <div class="card card-pad row consult-card">
+                <div class="row" style="justify-content:flex-start">
+                  <img class="pet-avatar" src="images/dog-avatar.svg" alt="汤圆头像">
+                  <div>
+                    <h3 class="title-md">汤圆 · 柯基</h3>
+                    <p class="fine-print">3 岁 · 8.2kg · 鸡肉轻微过敏</p>
+                  </div>
+                </div>
+                <span class="arrow"></span>
+              </div>
+              <div class="pill-row">
+                <span class="pill active">皮肤瘙痒</span>
+                <span class="pill">呕吐腹泻</span>
+                <span class="pill">少吃</span>
+                <span class="pill">复查准备</span>
+              </div>
+              <div class="chat-card">
+                <div class="bubble user">狗狗一直挠耳朵，昨晚开始明显变多，精神还可以，应该怎么办？</div>
+                <div class="bubble ai">我会结合汤圆的年龄、体重和过敏史先做风险分级。请补充：耳朵是否有异味、红肿、分泌物，是否甩头或疼痛。</div>
+                <div class="bubble user">有一点异味，偶尔甩头，没有明显出血。</div>
+                <div class="risk-card">
+                  <div class="risk-head">
+                    <div>
+                      <p class="fine-print">初步风险</p>
+                      <h3 class="title-md">中风险，需要留意加重</h3>
+                    </div>
+                    <span class="risk-badge medium">中风险</span>
+                  </div>
+                  <p class="body-copy">可能与耳道炎症、过敏刺激或寄生虫相关，建议尽快咨询执业兽医。</p>
+                </div>
+              </div>
+              <div class="input-bar">
+                <div class="input-placeholder">继续补充症状或上传照片</div>
+                <div class="send" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-title"><span>05 AI 结果页</span><span>P0</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="back" aria-hidden="true"></span><span class="wx-title">AI 初步建议</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page scroll-page">
+              <div class="risk-card">
+                <div class="risk-head">
+                  <div>
+                    <p class="fine-print">风险分级</p>
+                    <h2 class="title-lg">中风险</h2>
+                  </div>
+                  <span class="risk-badge medium">建议咨询</span>
+                </div>
+                <p class="body-copy">症状持续并伴随异味，建议 24 小时内咨询执业兽医；如出现明显疼痛、出血或精神变差，应尽快线下就医。</p>
+              </div>
+              <div class="card card-pad stack-tight">
+                <h3 class="title-md">可能方向</h3>
+                <ul class="info-list">
+                  <li>可能与耳道刺激、清洁不当或过敏相关。</li>
+                  <li>若出现分泌物、疼痛或持续甩头，需要医生检查耳道。</li>
+                </ul>
+              </div>
+              <div class="card card-pad stack-tight">
+                <h3 class="title-md">建议动作</h3>
+                <ul class="info-list">
+                  <li>先避免自行掏耳或使用处方类药物。</li>
+                  <li>记录异味、分泌物颜色、抓挠频率和持续时间。</li>
+                  <li>保存本次结果，咨询时给医生查看。</li>
+                </ul>
+              </div>
+              <div class="card card-pad row">
+                <div>
+                  <h3 class="title-md">观察窗口</h3>
+                  <p class="body-copy">建议 24 小时内获得医生意见。</p>
+                </div>
+                <span class="pill warn">已保存</span>
+              </div>
+              <div class="result-actions">
+                <button class="btn primary-cta">查看推荐医生/医院</button>
+                <button class="btn secondary">保存为健康记录</button>
+              </div>
+              <div class="disclaimer">本结果仅供宠物健康管理和就医前参考，不能替代执业兽医的诊断、处方或治疗。如出现呼吸困难、抽搐、大量出血或快速恶化，请尽快前往线下宠物医院。</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-title"><span>06 食品搭配建议</span><span>P0</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="back" aria-hidden="true"></span><span class="wx-title">食品搭配</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page">
+              <div class="food-hero stack">
+                <div class="row">
+                  <div>
+                    <p class="fine-print">当前宠物</p>
+                    <h2 class="title-lg">汤圆 · 8.2kg</h2>
+                  </div>
+                  <img class="pet-avatar" src="images/dog-avatar.svg" alt="汤圆头像">
+                </div>
+                <div class="search-box"><span class="search-lens"></span><span>狗狗能吃巧克力吗？</span></div>
+              </div>
+              <div class="danger-panel">
+                <div class="row">
+                  <h3>强风险食物</h3>
+                  <span class="risk-badge high">高风险</span>
+                </div>
+                <p class="body-copy">巧克力对狗狗有明显风险，不建议喂食。若已经误食，应尽快联系宠物医院，并说明重量、种类和误食时间。</p>
+              </div>
+              <div class="card card-pad stack-tight">
+                <h3 class="title-md">结合汤圆档案</h3>
+                <ul class="info-list">
+                  <li>汤圆体重 8.2kg，小体型犬误食后更需要谨慎。</li>
+                  <li>不要用牛奶、催吐或偏方自行处理。</li>
+                  <li>涉及疾病治疗或处方粮，请咨询医生。</li>
+                </ul>
+              </div>
+              <div class="pill-row">
+                <span class="pill">洋葱</span>
+                <span class="pill">葡萄</span>
+                <span class="pill">鸡胸肉</span>
+                <span class="pill">南瓜</span>
+              </div>
+              <div class="safe-bottom">
+                <button class="btn coral">误食后联系医生</button>
+                <div class="disclaimer">食品建议只用于日常健康管理，不替代医生对中毒、过敏或疾病的处理。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-title"><span>07 皮肤拍照初筛</span><span>P0</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="back" aria-hidden="true"></span><span class="wx-title">皮肤拍照初筛</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page scroll-page">
+              <div class="photo-frame">
+                <img src="images/skin-sample.svg" alt="宠物皮肤局部照片示例">
+                <div class="photo-state">图片清晰可用</div>
+              </div>
+              <div class="photo-actions">
+                <div class="photo-action"><span class="mini-icon camera"></span><span>重新拍照</span></div>
+                <div class="photo-action"><span class="mini-icon album"></span><span>从相册选</span></div>
+              </div>
+              <div class="card card-pad stack-tight">
+                <h3 class="title-md">补充症状</h3>
+                <div class="pill-row">
+                  <span class="pill active">瘙痒</span>
+                  <span class="pill active">红肿</span>
+                  <span class="pill">掉毛</span>
+                  <span class="pill">结痂</span>
+                  <span class="pill">渗出</span>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><span>持续时间</span><strong>3 天</strong></div>
+                <div class="field"><span>部位</span><strong>后腿内侧</strong></div>
+              </div>
+              <div class="textarea">最近抓挠变多，局部发红，没有明显出血，精神和食欲基本正常。</div>
+              <div class="disclaimer">上传图片会用于本次初筛和健康记录保存。请避免上传无关人物、证件或其他敏感照片。</div>
+              <button class="btn">开始 AI 初筛</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-title"><span>08 健康记录</span><span>P0</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="wx-title">健康记录</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page scroll-page">
+              <div class="row">
+                <div>
+                  <p class="fine-print">汤圆的时间线</p>
+                  <h2 class="title-lg">健康记录</h2>
+                </div>
+                <span class="pill active">新增记录</span>
+              </div>
+              <div class="pill-row">
+                <span class="pill active">全部</span>
+                <span class="pill">AI 问答</span>
+                <span class="pill">皮肤拍照</span>
+                <span class="pill">疫苗驱虫</span>
+              </div>
+              <div class="timeline">
+                <div class="record">
+                  <div class="record-icon">皮肤</div>
+                  <div>
+                    <div class="row"><h3>后腿内侧红肿初筛</h3><span class="pill warn">中风险</span></div>
+                    <p>05-20 09:28 · 已保存照片、症状和建议动作</p>
+                  </div>
+                </div>
+                <div class="record">
+                  <div class="record-icon">AI</div>
+                  <div>
+                    <div class="row"><h3>耳朵频繁抓挠</h3><span class="pill warn">中风险</span></div>
+                    <p>05-18 21:16 · 建议 24 小时内咨询医生</p>
+                  </div>
+                </div>
+                <div class="record">
+                  <div class="record-icon">驱虫</div>
+                  <div>
+                    <div class="row"><h3>体外驱虫记录</h3><span class="pill active">已完成</span></div>
+                    <p>04-01 10:02 · 下次提醒已设为 05-27</p>
+                  </div>
+                </div>
+                <div class="record">
+                  <div class="record-icon">体重</div>
+                  <div>
+                    <div class="row"><h3>体重手动记录</h3><span class="pill">8.2kg</span></div>
+                    <p>03-23 19:40 · 比上次增加 0.2kg</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <nav class="tabbar">
+              <div><span class="nav-icon home"></span><span>首页</span></div>
+              <div><span class="nav-icon ai"></span><span>AI</span></div>
+              <div class="active"><span class="nav-icon record"></span><span>记录</span></div>
+              <div><span class="nav-icon me"></span><span>我的</span></div>
+            </nav>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-title"><span>09 医生/医院推荐</span><span>P0</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="back" aria-hidden="true"></span><span class="wx-title">推荐咨询</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page scroll-page">
+              <div class="risk-card">
+                <div class="risk-head">
+                  <div>
+                    <p class="fine-print">根据本次中风险结果</p>
+                    <h2 class="title-lg">建议咨询医生</h2>
+                  </div>
+                  <span class="risk-badge medium">中风险</span>
+                </div>
+                <p class="body-copy">以下信息由运营人工维护，请联系前自行核实营业时间、医生排班和接诊范围。</p>
+              </div>
+              <div class="pill-row">
+                <span class="pill active">上海</span>
+                <span class="pill">皮肤方向</span>
+                <span class="pill">线上咨询</span>
+              </div>
+              <div class="recommend-section">
+                <div class="row"><h3 class="title-md">推荐医生</h3><span class="pill">1 位</span></div>
+                <div class="recommend-card">
+                  <div class="recommend-thumb"><img src="images/vet-card.svg" alt="线上医生咨询插画"></div>
+                  <div class="recommend-copy">
+                    <div class="row">
+                      <h3>林医生 · 线上咨询</h3>
+                      <span class="pill active">可咨询</span>
+                    </div>
+                    <p>擅长：皮肤、耳道、过敏护理</p>
+                    <p>入口：图文问诊 · 预计 15 分钟响应</p>
+                  </div>
+                </div>
+              </div>
+              <div class="recommend-section">
+                <div class="row"><h3 class="title-md">推荐医院</h3><span class="pill">上海 1 家</span></div>
+                <div class="recommend-card">
+                  <div class="recommend-thumb"><img src="images/hospital-card.svg" alt="宠物医院插画"></div>
+                  <div class="recommend-copy">
+                    <div class="row">
+                      <h3>静安安心宠物医院</h3>
+                      <span class="pill">2.4km</span>
+                    </div>
+                    <p>上海市静安区 · 皮肤与常规内科</p>
+                    <p>电话：021-8888 1200 · 到店前建议预约</p>
+                  </div>
+                </div>
+              </div>
+              <div class="disclaimer">推荐信息不代表医疗判断，平台不替代线下检查。中高风险症状请优先咨询执业兽医。</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-title"><span>10 我的</span><span>P1</span></div>
+        <div class="phone">
+          <div class="viewport">
+            <div class="status-bar"><span>9:41</span><span class="signal">5G <span class="battery"></span></span></div>
+            <div class="wx-bar"><span class="wx-title">我的</span><span class="wx-actions"><span class="wx-dot"></span></span></div>
+            <div class="page scroll-page">
+              <div class="profile-header">
+                <div class="row">
+                  <div class="row" style="justify-content:flex-start">
+                    <img class="pet-avatar" src="images/cat-avatar.svg" alt="用户头像">
+                    <div>
+                      <h2 class="title-lg">你好，林林</h2>
+                      <p class="body-copy">已管理 2 只宠物</p>
+                    </div>
+                  </div>
+                  <span class="arrow"></span>
+                </div>
+              </div>
+              <div class="stack-tight">
+                <div class="row"><h3 class="title-md">宠物管理</h3><span class="pill active">添加</span></div>
+                <div class="record pet-manage-card">
+                  <img class="pet-avatar" src="images/dog-avatar.svg" alt="汤圆头像">
+                  <div>
+                    <div class="row"><h3>汤圆</h3><span class="pill active">当前</span></div>
+                    <p>柯基 · 3 岁 · 健康记录 12 条</p>
+                  </div>
+                </div>
+                <div class="record pet-manage-card">
+                  <img class="pet-avatar" src="images/cat-avatar.svg" alt="米粒头像">
+                  <div>
+                    <div class="row"><h3>米粒</h3><span class="pill">切换</span></div>
+                    <p>英短 · 1 岁 · 健康记录 5 条</p>
+                  </div>
+                </div>
+              </div>
+              <div class="stack-tight">
+                <div class="setting-row"><span>隐私协议与授权</span><span class="arrow"></span></div>
+                <div class="setting-row"><span>图片与健康记录管理</span><span class="arrow"></span></div>
+                <div class="setting-row"><span>AI 免责声明</span><span class="arrow"></span></div>
+                <div class="setting-row"><span>联系客服</span><span class="arrow"></span></div>
+              </div>
+            </div>
+            <nav class="tabbar">
+              <div><span class="nav-icon home"></span><span>首页</span></div>
+              <div><span class="nav-icon ai"></span><span>AI</span></div>
+              <div><span class="nav-icon record"></span><span>记录</span></div>
+              <div class="active"><span class="nav-icon me"></span><span>我的</span></div>
+            </nav>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

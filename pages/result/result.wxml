@@ -1,0 +1,55 @@
+<view class="page result-page">
+  <view class="empty-result" wx:if="{{!result}}">
+    <text class="title-lg">还没有 AI 建议</text>
+    <text class="body-copy">先去问一个宠物健康问题，或查一种食物，生成后这里会显示完整建议。</text>
+    <button class="btn" bindtap="goAsk">去提问</button>
+  </view>
+
+  <view wx:else class="result-stack">
+    <view class="result-summary {{result.className}}">
+      <view class="row">
+        <view>
+          <text class="fine-print">AI 建议参考</text>
+          <text class="title-lg block">{{result.title}}</text>
+        </view>
+        <text class="risk-badge {{result.className}}">{{result.riskText}}</text>
+      </view>
+      <text class="summary-question">{{result.question}}</text>
+      <view class="next-action">
+        <text>下一步</text>
+        <text>{{result.observationWindow}}</text>
+      </view>
+    </view>
+
+    <view class="card card-pad stack-sm">
+      <text class="title-md">为什么这么判断</text>
+      <view class="info-list">
+        <view class="info-item">
+          <view class="info-dot"></view>
+          <text>{{result.reasoningSummary}}</text>
+        </view>
+        <view class="info-item" wx:for="{{result.possibleDirections}}" wx:key="*this">
+          <view class="info-dot"></view>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card card-pad stack-sm">
+      <text class="title-md">可以先做什么</text>
+      <view class="info-list">
+        <view class="info-item" wx:for="{{result.suggestedActions}}" wx:key="*this">
+          <view class="info-dot"></view>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="report-actions">
+      <button wx:if="{{result.shouldSeeVet}}" class="btn coral" bindtap="showVetGuide">查看就医前准备</button>
+      <button class="btn secondary" bindtap="saveRecord">{{saved ? '已保存到历史' : '保存到历史'}}</button>
+    </view>
+
+    <view class="disclaimer result-disclaimer">{{result.disclaimer}}</view>
+  </view>
+</view>

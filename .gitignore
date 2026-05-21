@@ -1,0 +1,24 @@
+-e # OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Project private config
+project.private.config.json
+
+# Dependencies
+node_modules/
+miniprogram_npm/
+
+# Build / output
+output/
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,58 @@
+<view class="page tight">
+  <view class="stack">
+    <view class="risk-card">
+      <view class="risk-head">
+        <view>
+          <text class="fine-print">根据本次中高风险结果</text>
+          <text class="title-lg block">建议咨询医生</text>
+        </view>
+        <text class="risk-badge medium">需核实</text>
+      </view>
+      <text class="body-copy">以下信息由运营人工维护，请联系前自行核实营业时间、医生排班和接诊范围。</text>
+    </view>
+
+    <view class="pill-row">
+      <view class="pill active">上海</view>
+      <view class="pill">皮肤方向</view>
+      <view class="pill">线上咨询</view>
+    </view>
+
+    <view class="stack-sm">
+      <view class="row">
+        <text class="title-md">咨询入口参考</text>
+        <text class="pill">{{doctorList.length}} 位</text>
+      </view>
+      <view class="recommend-card" wx:for="{{doctorList}}" wx:key="id" data-contact="{{item.contact}}" bindtap="copyContact">
+        <image class="recommend-thumb" src="{{item.image}}" mode="aspectFill" />
+        <view class="recommend-copy">
+          <view class="row">
+            <text class="record-title single-line">{{item.name}}</text>
+            <text class="pill active">{{item.tag}}</text>
+          </view>
+          <text class="body-copy">擅长：{{item.specialties}}</text>
+          <text class="fine-print">入口：{{item.contact}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="stack-sm">
+      <view class="row">
+        <text class="title-md">线下医院参考</text>
+        <text class="pill">上海 {{hospitalList.length}} 家</text>
+      </view>
+      <view class="recommend-card" wx:for="{{hospitalList}}" wx:key="id" data-contact="{{item.contact}}" bindtap="copyContact">
+        <image class="recommend-thumb" src="{{item.image}}" mode="aspectFill" />
+        <view class="recommend-copy">
+          <view class="row">
+            <text class="record-title single-line">{{item.name}}</text>
+            <text class="pill">{{item.tag}}</text>
+          </view>
+          <text class="body-copy">{{item.address}}</text>
+          <text class="fine-print">电话：{{item.contact}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="disclaimer">推荐信息不代表医疗判断，平台不替代线下检查。中高风险症状请优先咨询执业兽医。</view>
+  </view>
+</view>

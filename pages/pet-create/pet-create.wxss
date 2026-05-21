@@ -1,0 +1,17 @@
+.progress {
+  height: 12rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+  background: rgba(11, 143, 99, 0.1);
+}
+
+.progress view {
+  width: 64%;
+  height: 100%;
+  border-radius: 10rpx;
+  background: #0b8f63;
+}
+
+.field.full {
+  min-height: 96rpx;
+}

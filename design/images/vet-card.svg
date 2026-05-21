@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220" role="img" aria-label="Veterinarian consultation">
+  <defs>
+    <linearGradient id="bg" x1="22" y1="20" x2="290" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF8F0"/>
+      <stop offset="1" stop-color="#F8F6EA"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="288" height="188" rx="28" fill="url(#bg)"/>
+  <circle cx="103" cy="82" r="38" fill="#F2C59D"/>
+  <path d="M63 91c2-39 22-59 59-59 28 9 40 29 34 59-22-18-51-19-93 0Z" fill="#143D34"/>
+  <rect x="56" y="119" width="98" height="62" rx="25" fill="#fff"/>
+  <path d="M88 149h34M105 132v34" stroke="#12A36B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="174" y="62" width="82" height="14" rx="7" fill="#123C32" opacity=".18"/>
+  <rect x="174" y="91" width="106" height="14" rx="7" fill="#123C32" opacity=".12"/>
+  <rect x="174" y="121" width="78" height="14" rx="7" fill="#123C32" opacity=".12"/>
+  <rect x="174" y="153" width="92" height="24" rx="12" fill="#12A36B"/>
+</svg>

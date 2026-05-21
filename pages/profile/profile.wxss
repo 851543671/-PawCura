@@ -1,0 +1,36 @@
+.profile-header {
+  border: 2rpx solid rgba(10, 61, 50, 0.08);
+  border-radius: 28rpx;
+  padding: 30rpx;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(25, 188, 122, 0.18), transparent 24%),
+    linear-gradient(135deg, rgba(255,255,255,0.96), rgba(234,248,240,0.92));
+  box-shadow: 0 16rpx 42rpx rgba(15, 63, 49, 0.08);
+}
+
+.pet-manage-card {
+  grid-template-columns: 88rpx 1fr;
+  align-items: center;
+}
+
+.single-line {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setting-row {
+  min-height: 92rpx;
+  border: 2rpx solid rgba(10, 61, 50, 0.08);
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+  color: #172723;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 28rpx;
+  font-weight: 800;
+}

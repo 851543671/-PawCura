@@ -1,0 +1,90 @@
+<view class="page home-page">
+  <view class="home-hero">
+    <view class="home-top">
+      <view>
+        <text class="brand-kicker">医爪 PawCura</text>
+        <text class="home-title">专门给猫狗用的 AI 健康与饮食助手</text>
+      </view>
+      <image class="hero-pets" src="/design/images/hero-pets.svg" mode="aspectFit" />
+    </view>
+    <text class="home-subtitle">问症状、查食物、看下一步怎么做。内容仅作日常参考，紧急情况请优先联系线下宠物医院。</text>
+  </view>
+
+  <view class="pet-summary-card">
+    <view class="row">
+      <view class="row-start">
+        <image class="avatar sm" src="{{pet.avatar}}" mode="aspectFill" />
+        <view>
+          <text class="fine-print">当前宠物</text>
+          <text class="title-md block">{{pet.name || '宠物'}} · {{pet.speciesText || '猫狗'}}</text>
+        </view>
+      </view>
+      <button class="mini-link" data-url="/pages/profile/profile" bindtap="goPage">切换</button>
+    </view>
+    <view class="pet-facts">
+      <view>
+        <text>{{pet.ageText || '待补充'}}</text>
+        <text>年龄</text>
+      </view>
+      <view>
+        <text>{{pet.weightKg || '--'}}kg</text>
+        <text>体重</text>
+      </view>
+      <view>
+        <text>{{pet.allergyHistory || '暂无'}}</text>
+        <text>过敏史</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="main-actions">
+    <view class="action-card health" data-url="/pages/ai-chat/ai-chat" bindtap="goPage">
+      <view class="action-icon">AI</view>
+      <text class="action-title">问宠物健康问题</text>
+      <text class="action-copy">呕吐、腹泻、挠耳朵、精神差，都可以先问清楚风险和下一步。</text>
+      <text class="action-link">开始提问</text>
+    </view>
+    <view class="action-card food" data-url="/pages/food/food" bindtap="goPage">
+      <view class="action-icon">食</view>
+      <text class="action-title">查食物营养建议</text>
+      <text class="action-copy">鸡肉、牛肉、南瓜、葡萄等，先看能不能吃、怎么喂、哪些情况别喂。</text>
+      <text class="action-link">查食物</text>
+    </view>
+  </view>
+
+  <view class="quick-ask-card">
+    <text class="title-md">直接问一句</text>
+    <view class="home-input">
+      <input value="{{question}}" placeholder="例如：狗狗今天吐了一次怎么办" bindinput="inputQuestion" confirm-type="send" bindconfirm="sendQuestion" />
+      <button bindtap="sendQuestion">发送</button>
+    </view>
+  </view>
+
+  <view class="example-section">
+    <view class="section-title-row">
+      <text>健康问题示例</text>
+      <text>AI 会给出风险和行动建议</text>
+    </view>
+    <view class="example-list">
+      <view class="example-item" wx:for="{{healthExamples}}" wx:key="*this" data-text="{{item}}" bindtap="askExample">
+        <text>{{item}}</text>
+        <view class="arrow"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="example-section">
+    <view class="section-title-row">
+      <text>食物快查</text>
+      <text>先判断安全，再看怎么喂</text>
+    </view>
+    <view class="pill-row">
+      <view class="pill" wx:for="{{foodExamples}}" wx:key="*this" data-text="{{item}}" bindtap="checkFood">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="secondary-links">
+    <button data-url="/pages/records/records" bindtap="goPage">保存历史</button>
+    <button data-url="/pages/profile/profile" bindtap="goPage">我的宠物</button>
+  </view>
+</view>

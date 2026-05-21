@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/pet-create/pet-create",
+    "pages/home/home",
+    "pages/ai-chat/ai-chat",
+    "pages/result/result",
+    "pages/food/food",
+    "pages/skin/skin",
+    "pages/records/records",
+    "pages/recommend/recommend",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundColor": "#f0fbf5",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#f0fbf5",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "医爪"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,73 @@
+<view class="page tight">
+  <view class="stack">
+    <view class="stack-sm">
+      <text class="fine-print">基础信息</text>
+      <view class="progress">
+        <view></view>
+      </view>
+      <text class="title-lg">先认识一下你的宠物</text>
+    </view>
+
+    <view class="card card-pad row-start">
+      <image class="avatar" src="{{form.species === 'cat' ? '/design/images/cat-avatar.svg' : '/design/images/dog-avatar.svg'}}" mode="aspectFill" />
+      <view class="stack-sm">
+        <text class="title-md">{{form.name || '新宠物'}}</text>
+        <text class="body-copy">填写少量信息，AI 建议会更贴近你的宠物。</text>
+      </view>
+    </view>
+
+    <view class="pill-row">
+      <view class="pill {{form.species === 'dog' ? 'active' : ''}}" data-value="dog" bindtap="selectSpecies">狗狗</view>
+      <view class="pill {{form.species === 'cat' ? 'active' : ''}}" data-value="cat" bindtap="selectSpecies">猫咪</view>
+    </view>
+
+    <view class="form-grid">
+      <view class="field">
+        <text class="field-label">昵称</text>
+        <input value="{{form.name}}" placeholder="例如：汤圆" data-field="name" bindinput="inputChange" />
+      </view>
+      <view class="field">
+        <text class="field-label">品种</text>
+        <input value="{{form.breed}}" placeholder="例如：柯基" data-field="breed" bindinput="inputChange" />
+      </view>
+      <view class="field">
+        <text class="field-label">性别</text>
+        <picker range="{{genderOptions}}" value="{{genderIndex}}" bindchange="pickGender">
+          <view class="field-value">{{form.gender}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">年龄</text>
+        <input value="{{form.ageText}}" placeholder="例如：3 岁" data-field="ageText" bindinput="inputChange" />
+      </view>
+      <view class="field">
+        <text class="field-label">体重</text>
+        <input value="{{form.weightKg}}" type="digit" placeholder="kg" data-field="weightKg" bindinput="inputChange" />
+      </view>
+      <view class="field">
+        <text class="field-label">绝育</text>
+        <picker range="{{neuterOptions}}" value="{{neuterIndex}}" bindchange="pickNeuter">
+          <view class="field-value">{{form.neutered}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="card card-pad stack-sm">
+      <text class="title-md">健康信息（可稍后补充）</text>
+      <view class="field full">
+        <text class="field-label">疫苗状态</text>
+        <input value="{{form.vaccineStatus}}" placeholder="例如：今年已完成，可先不填" data-field="vaccineStatus" bindinput="inputChange" />
+      </view>
+      <view class="field full">
+        <text class="field-label">驱虫状态</text>
+        <input value="{{form.dewormStatus}}" placeholder="例如：2 月前，可先不填" data-field="dewormStatus" bindinput="inputChange" />
+      </view>
+      <view class="field full">
+        <text class="field-label">过敏史</text>
+        <input value="{{form.allergyHistory}}" placeholder="没有可填暂无" data-field="allergyHistory" bindinput="inputChange" />
+      </view>
+    </view>
+
+    <button class="btn" bindtap="savePet">保存并进入首页</button>
+  </view>
+</view>

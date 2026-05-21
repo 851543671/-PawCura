@@ -1,0 +1,20 @@
+.login-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-content {
+  flex: 1;
+}
+
+.wechat-dot {
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #0b8f63;
+  background: #fff;
+  font-size: 22rpx;
+  font-weight: 900;
+}

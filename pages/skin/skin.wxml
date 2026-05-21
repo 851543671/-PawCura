@@ -1,0 +1,43 @@
+<view class="page tight">
+  <view class="stack">
+    <view class="photo-frame">
+      <image src="{{imagePath}}" mode="aspectFill" />
+      <view class="photo-state">{{imagePath ? '已选择图片' : '待上传图片'}}</view>
+    </view>
+
+    <view class="photo-actions">
+      <button class="photo-action" data-source="camera" bindtap="chooseImage">
+        <text>拍照</text>
+        <text>重新拍照</text>
+      </button>
+      <button class="photo-action" data-source="album" bindtap="chooseImage">
+        <text>相册</text>
+        <text>从相册选</text>
+      </button>
+    </view>
+
+    <view class="card card-pad stack-sm">
+      <text class="title-md">补充症状</text>
+      <view class="pill-row">
+        <view class="pill {{item.selected ? 'active' : ''}}" wx:for="{{symptoms}}" wx:key="name" data-name="{{item.name}}" bindtap="toggleSymptom">{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="form-grid">
+      <view class="field">
+        <text class="field-label">持续时间</text>
+        <input value="{{duration}}" placeholder="例如：3 天" bindinput="inputDuration" />
+      </view>
+      <view class="field">
+        <text class="field-label">部位</text>
+        <input value="{{location}}" placeholder="例如：后腿内侧" bindinput="inputLocation" />
+      </view>
+    </view>
+
+    <textarea class="textarea" value="{{note}}" maxlength="220" placeholder="补充精神、食欲、是否出血等情况" bindinput="inputNote" />
+
+    <view class="disclaimer">上传图片会用于本次初筛和健康记录保存。请避免上传无关人物、证件或其他敏感照片。</view>
+
+    <button class="btn" bindtap="startAnalyze">生成照片参考</button>
+  </view>
+</view>

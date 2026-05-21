@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Dog avatar">
+  <rect width="180" height="180" rx="48" fill="#EAF8F0"/>
+  <circle cx="90" cy="92" r="58" fill="#F4B86B"/>
+  <path d="M48 72 32 35c30 5 49 20 57 47L48 72Z" fill="#8D5638"/>
+  <path d="m125 72 28-36c3 31-10 50-37 58l9-22Z" fill="#8D5638"/>
+  <circle cx="68" cy="86" r="8" fill="#163B32"/>
+  <circle cx="112" cy="86" r="8" fill="#163B32"/>
+  <path d="M82 106c8 9 18 9 26 0" fill="none" stroke="#163B32" stroke-width="8" stroke-linecap="round"/>
+  <path d="M91 92c6 0 10 4 10 8 0 6-4 9-10 9s-10-3-10-9c0-4 4-8 10-8Z" fill="#163B32"/>
+  <circle cx="90" cy="141" r="14" fill="#fff" opacity=".85"/>
+</svg>

@@ -1,0 +1,251 @@
+.home-page {
+  padding: 28rpx 26rpx calc(52rpx + env(safe-area-inset-bottom));
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  border: 2rpx solid rgba(10, 61, 50, 0.08);
+  border-radius: 30rpx;
+  padding: 30rpx 30rpx 32rpx;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(25, 188, 122, 0.18), transparent 30%),
+    linear-gradient(135deg, #ffffff 0%, #ecf8f1 100%);
+  box-shadow: 0 18rpx 48rpx rgba(15, 63, 49, 0.1);
+}
+
+.home-top {
+  display: grid;
+  grid-template-columns: 1fr 170rpx;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.brand-kicker {
+  display: block;
+  color: #0b8f63;
+  font-size: 24rpx;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.home-title {
+  display: block;
+  margin-top: 8rpx;
+  color: #0a3d32;
+  font-size: 48rpx;
+  font-weight: 900;
+  line-height: 1.18;
+}
+
+.hero-pets {
+  width: 170rpx;
+  height: 160rpx;
+}
+
+.home-subtitle {
+  display: block;
+  margin-top: 18rpx;
+  color: #65736e;
+  font-size: 27rpx;
+  line-height: 1.62;
+}
+
+.pet-summary-card,
+.quick-ask-card,
+.example-section {
+  margin-top: 22rpx;
+  border: 2rpx solid rgba(10, 61, 50, 0.08);
+  border-radius: 24rpx;
+  padding: 26rpx;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12rpx 34rpx rgba(15, 63, 49, 0.07);
+}
+
+.mini-link {
+  min-width: 92rpx;
+  min-height: 56rpx;
+  border-radius: 999rpx;
+  color: #0b6548;
+  background: #eaf8f0;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.pet-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.pet-facts view {
+  min-width: 0;
+  border-radius: 18rpx;
+  display: grid;
+  gap: 6rpx;
+  padding: 18rpx 14rpx;
+  background: #f6fbf7;
+}
+
+.pet-facts text:first-child {
+  color: #0a3d32;
+  font-size: 28rpx;
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pet-facts text:last-child {
+  color: #65736e;
+  font-size: 22rpx;
+}
+
+.main-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.action-card {
+  min-height: 310rpx;
+  border: 2rpx solid rgba(10, 61, 50, 0.08);
+  border-radius: 26rpx;
+  display: grid;
+  align-content: start;
+  gap: 14rpx;
+  padding: 26rpx;
+  background: #ffffff;
+  box-shadow: 0 14rpx 36rpx rgba(15, 63, 49, 0.08);
+}
+
+.action-card.health {
+  background: linear-gradient(180deg, #ffffff 0%, #eaf8f0 100%);
+}
+
+.action-card.food {
+  background: linear-gradient(180deg, #ffffff 0%, #fff6df 100%);
+}
+
+.action-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 20rpx;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #0b8f63;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.action-card.food .action-icon {
+  background: #f2a534;
+}
+
+.action-title {
+  color: #0a3d32;
+  font-size: 34rpx;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.action-copy {
+  color: #65736e;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.action-link {
+  align-self: end;
+  color: #0b8f63;
+  font-size: 25rpx;
+  font-weight: 900;
+}
+
+.home-input {
+  min-height: 86rpx;
+  margin-top: 18rpx;
+  border: 2rpx solid #dce8e1;
+  border-radius: 20rpx;
+  display: grid;
+  grid-template-columns: 1fr 112rpx;
+  align-items: center;
+  overflow: hidden;
+  background: #f6fbf7;
+}
+
+.home-input input {
+  min-width: 0;
+  height: 86rpx;
+  padding: 0 22rpx;
+  color: #172723;
+  font-size: 28rpx;
+}
+
+.home-input button {
+  height: 86rpx;
+  color: #ffffff;
+  background: #0b8f63;
+  font-size: 27rpx;
+  font-weight: 900;
+}
+
+.section-title-row {
+  display: grid;
+  gap: 4rpx;
+}
+
+.section-title-row text:first-child {
+  color: #0a3d32;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.section-title-row text:last-child {
+  color: #65736e;
+  font-size: 24rpx;
+}
+
+.example-list {
+  display: grid;
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+
+.example-item {
+  min-height: 78rpx;
+  border-radius: 18rpx;
+  display: grid;
+  grid-template-columns: 1fr 18rpx;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 18rpx;
+  background: #f6fbf7;
+}
+
+.example-item text {
+  min-width: 0;
+  color: #172723;
+  font-size: 27rpx;
+  line-height: 1.45;
+}
+
+.secondary-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.secondary-links button {
+  min-height: 78rpx;
+  border: 2rpx solid #dce8e1;
+  border-radius: 18rpx;
+  color: #0b6548;
+  background: rgba(255, 255, 255, 0.76);
+  font-size: 26rpx;
+  font-weight: 900;
+}

@@ -1,0 +1,10 @@
+.photo-action text:first-child {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 18rpx;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #0b8f63;
+  font-size: 22rpx;
+}

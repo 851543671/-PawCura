@@ -1,0 +1,63 @@
+<view class="page ai-page">
+  <view class="assistant-header">
+    <button class="back-link" bindtap="goHome">返回</button>
+    <view>
+      <text class="fine-print">AI 健康参考</text>
+      <text class="title-lg block">描述宠物情况，我帮你看下一步</text>
+    </view>
+  </view>
+
+  <view class="pet-consult-card">
+    <image class="avatar" src="{{pet.avatar}}" mode="aspectFill" />
+    <view class="pet-consult-main">
+      <text class="fine-print">当前宠物</text>
+      <text class="title-md">{{pet.name || '宠物'}} · {{pet.breed || '未填写品种'}}</text>
+      <text class="body-copy">{{pet.ageText || '年龄待补充'}} · {{pet.weightKg || '--'}}kg · 过敏史：{{pet.allergyHistory || '暂无'}}</text>
+    </view>
+  </view>
+
+  <view class="safety-banner">
+    <text>紧急提醒</text>
+    <text>呼吸困难、抽搐、大量出血、持续呕吐腹泻、精神明显变差时，请直接联系线下宠物医院。</text>
+  </view>
+
+  <scroll-view class="ai-scroll" scroll-y scroll-with-animation scroll-into-view="{{scrollIntoView}}">
+    <view class="empty-guide" wx:if="{{!messages.length}}">
+      <text class="title-md">可以这样问</text>
+      <view class="example-list">
+        <view class="example-item" wx:for="{{suggestions}}" wx:key="*this" data-text="{{item}}" bindtap="useSuggestion">
+          <text>{{item}}</text>
+          <view class="arrow"></view>
+        </view>
+      </view>
+      <button class="food-shortcut" bindtap="goFood">想查食物能不能吃？去食物营养页</button>
+    </view>
+
+    <view class="message-area" wx:else>
+      <block wx:for="{{messages}}" wx:key="id">
+        <view id="{{item.id}}" class="bubble {{item.role}}">
+          <text>{{item.content}}</text>
+        </view>
+      </block>
+
+      <view class="risk-card mini-result" wx:if="{{result}}" id="result-card">
+        <view class="risk-head">
+          <view>
+            <text class="fine-print">AI 建议</text>
+            <text class="title-md block">{{result.title}}</text>
+          </view>
+          <text class="risk-badge {{result.className}}">{{result.riskText}}</text>
+        </view>
+        <text class="body-copy">{{result.reasoningSummary}}</text>
+        <button class="btn result-btn" bindtap="viewResult">查看完整建议</button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="ai-input-dock">
+    <view class="input-panel">
+      <textarea value="{{question}}" auto-height maxlength="220" placeholder="例如：狗狗今天吐了一次，精神还可以" bindinput="inputQuestion" />
+      <button class="send-btn {{question ? 'ready' : ''}}" bindtap="sendQuestion">发送</button>
+    </view>
+  </view>
+</view>

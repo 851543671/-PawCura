@@ -1,0 +1,116 @@
+.food-page {
+  padding: 28rpx 26rpx calc(44rpx + env(safe-area-inset-bottom));
+}
+
+.food-hero {
+  display: grid;
+  gap: 18rpx;
+  border: 2rpx solid rgba(10, 61, 50, 0.08);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  background:
+    radial-gradient(circle at 90% 12%, rgba(247, 184, 75, 0.2), transparent 28%),
+    linear-gradient(135deg, #ffffff 0%, #f6fbf7 100%);
+  box-shadow: 0 16rpx 42rpx rgba(15, 63, 49, 0.08);
+}
+
+.search-box {
+  min-height: 88rpx;
+  border: 2rpx solid #dce8e1;
+  border-radius: 20rpx;
+  display: grid;
+  grid-template-columns: 1fr 112rpx;
+  align-items: center;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.search-box input {
+  min-width: 0;
+  height: 88rpx;
+  padding: 0 22rpx;
+  color: #172723;
+  font-size: 28rpx;
+}
+
+.search-box button {
+  height: 88rpx;
+  color: #ffffff;
+  background: #0b8f63;
+  font-size: 27rpx;
+  font-weight: 900;
+}
+
+.quick-food-scroll {
+  width: 100%;
+  margin: 20rpx 0 18rpx;
+  white-space: nowrap;
+}
+
+.quick-foods {
+  display: flex;
+  gap: 14rpx;
+  padding-bottom: 4rpx;
+}
+
+.food-result {
+  display: grid;
+  gap: 18rpx;
+}
+
+.food-verdict {
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 24rpx;
+  background: #eaf8f0;
+  border: 2rpx solid rgba(11, 143, 99, 0.14);
+}
+
+.food-verdict.medium {
+  background: #fff6df;
+  border-color: rgba(247, 184, 75, 0.32);
+}
+
+.food-verdict.high {
+  background: #fff0ed;
+  border-color: rgba(239, 106, 97, 0.26);
+}
+
+.strong-copy {
+  color: #172723;
+}
+
+.pill.light {
+  color: #0b6548;
+  background: #eaf8f0;
+  border-color: rgba(11, 143, 99, 0.12);
+  box-shadow: none;
+}
+
+.warn-item text {
+  color: #58450d;
+}
+
+.info-dot.warn {
+  background: #f7b84b;
+}
+
+.inline-actions {
+  position: static;
+  display: grid;
+  gap: 16rpx;
+  margin-top: 2rpx;
+}
+
+.food-empty {
+  display: grid;
+  gap: 14rpx;
+  margin-top: 18rpx;
+  border: 2rpx dashed #dce8e1;
+  border-radius: 24rpx;
+  padding: 34rpx 28rpx;
+  background: rgba(255, 255, 255, 0.82);
+}

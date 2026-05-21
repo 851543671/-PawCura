@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" role="img" aria-label="Flat cat and dog illustration for PawCura">
+  <defs>
+    <linearGradient id="bg" x1="32" y1="28" x2="388" y2="252" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDF8EC"/>
+      <stop offset="1" stop-color="#E8F1E6"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#6E8B70" flood-opacity=".16"/>
+    </filter>
+  </defs>
+
+  <rect x="18" y="18" width="384" height="244" rx="42" fill="url(#bg)"/>
+  <circle cx="82" cy="78" r="38" fill="#CFE0C9"/>
+  <circle cx="340" cy="83" r="46" fill="#EED9B9"/>
+  <path d="M58 205c43-36 91-44 144-24 57 22 110 19 160-9 0 48-39 80-116 80H93c-35 0-50-20-35-47Z" fill="#B8D0B3" opacity=".55"/>
+
+  <g opacity=".7">
+    <circle cx="56" cy="132" r="5" fill="#9BB79A"/>
+    <circle cx="73" cy="121" r="4" fill="#9BB79A"/>
+    <circle cx="90" cy="132" r="5" fill="#9BB79A"/>
+    <path d="M67 141c7-8 20-8 27 0 4 6-2 13-13 13s-18-7-14-13Z" fill="#9BB79A"/>
+  </g>
+  <g opacity=".62" transform="translate(316 177)">
+    <circle cx="0" cy="12" r="4" fill="#9BB79A"/>
+    <circle cx="14" cy="4" r="4" fill="#9BB79A"/>
+    <circle cx="28" cy="12" r="4" fill="#9BB79A"/>
+    <path d="M10 20c6-7 16-7 22 0 3 5-2 11-11 11S7 25 10 20Z" fill="#9BB79A"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="72" y="72" width="276" height="150" rx="36" fill="#FFFFFF"/>
+    <path d="M91 179c26 24 70 38 119 38 51 0 96-15 121-40v14c0 20-17 36-37 36H127c-20 0-36-16-36-36v-12Z" fill="#F5F1E5"/>
+  </g>
+
+  <g transform="translate(91 86)">
+    <path d="M91 90c0 32-24 52-55 52S-9 122 4 91c8-20 22-33 43-34 25-1 44 11 44 33Z" fill="#E8A75F"/>
+    <path d="M7 66 0 26l34 23-27 17Z" fill="#8D613C"/>
+    <path d="m78 67 27-31-2 41-25-10Z" fill="#8D613C"/>
+    <path d="M30 55c16-12 34-12 53 1-8-34-49-38-53-1Z" fill="#F0BE78"/>
+    <circle cx="34" cy="87" r="6" fill="#183D34"/>
+    <circle cx="65" cy="87" r="6" fill="#183D34"/>
+    <path d="M48 99c5 4 10 4 15 0" fill="none" stroke="#183D34" stroke-width="5" stroke-linecap="round"/>
+    <path d="M49 91c5 0 8 3 8 7 0 5-3 8-8 8s-8-3-8-8c0-4 3-7 8-7Z" fill="#183D34"/>
+    <path d="M103 92c28 6 42 24 42 53" fill="none" stroke="#E8A75F" stroke-width="17" stroke-linecap="round"/>
+    <path d="M110 92c22 7 33 22 33 43" fill="none" stroke="#8D613C" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+  </g>
+
+  <g transform="translate(218 83)">
+    <path d="M19 72 7 28l39 23-27 21Z" fill="#C7D0D1"/>
+    <path d="m91 72 22-42 15 48-37-6Z" fill="#C7D0D1"/>
+    <path d="M111 94c0 32-23 53-56 53S0 126 0 94c0-34 22-55 56-55s55 21 55 55Z" fill="#E7ECEB"/>
+    <path d="M22 81c18-17 47-19 68 0-7-29-61-31-68 0Z" fill="#F3F6F5"/>
+    <circle cx="37" cy="93" r="6" fill="#183D34"/>
+    <circle cx="75" cy="93" r="6" fill="#183D34"/>
+    <path d="M54 105c5 5 11 5 16 0" fill="none" stroke="#183D34" stroke-width="5" stroke-linecap="round"/>
+    <path d="M58 98c5 0 8 3 8 7s-3 7-8 7-8-3-8-7 3-7 8-7Z" fill="#E98578"/>
+    <path d="M16 108h25M72 108h25M18 122l23-7M72 115l24 7" stroke="#9CA8A6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M111 114c22 10 31 29 26 56" fill="none" stroke="#C7D0D1" stroke-width="15" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(169 172)">
+    <rect width="86" height="48" rx="18" fill="#9BB79A"/>
+    <path d="M30 24h26M43 11v26" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(284 51)">
+    <rect x="0" y="0" width="62" height="34" rx="17" fill="#FFFFFF" opacity=".92"/>
+    <path d="M22 17h18M31 8v18" stroke="#9BB79A" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

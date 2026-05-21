@@ -1,0 +1,70 @@
+<view class="page food-page">
+  <view class="food-hero">
+    <view class="row">
+      <view>
+        <text class="fine-print">食物营养参考</text>
+        <text class="title-lg block">查一查宠物能不能吃</text>
+      </view>
+      <image class="avatar" src="{{pet.avatar}}" mode="aspectFill" />
+    </view>
+    <text class="body-copy">结合{{pet.name || '宠物'}}的体重、物种和过敏史，先判断安全，再看怎么喂。</text>
+    <view class="search-box">
+      <input value="{{foodName}}" placeholder="例如：鸡胸肉、牛肉、葡萄" bindinput="inputFood" confirm-type="search" bindconfirm="analyzeFood" />
+      <button bindtap="analyzeFood">查询</button>
+    </view>
+  </view>
+
+  <scroll-view class="quick-food-scroll" scroll-x enable-flex>
+    <view class="quick-foods">
+      <view class="pill {{foodName === item ? 'active' : ''}}" wx:for="{{quickFoods}}" wx:key="*this" data-food="{{item}}" bindtap="pickFood">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="food-result" wx:if="{{result}}">
+    <view class="food-verdict {{result.className}}">
+      <view>
+        <text class="fine-print">能不能吃</text>
+        <text class="title-md block">{{result.canEatText}}</text>
+      </view>
+      <text class="risk-badge {{result.className}}">{{result.riskText}}</text>
+    </view>
+
+    <view class="card card-pad stack-sm">
+      <text class="title-md">为什么</text>
+      <text class="body-copy strong-copy">{{summaryText}}</text>
+      <view class="pill-row">
+        <text class="pill light" wx:for="{{result.nutritionTags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="card card-pad stack-sm">
+      <text class="title-md">怎么喂</text>
+      <view class="info-list">
+        <view class="info-item" wx:for="{{result.feedTips}}" wx:key="*this">
+          <view class="info-dot"></view>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card card-pad stack-sm">
+      <text class="title-md">哪些情况别喂</text>
+      <view class="info-list">
+        <view class="info-item warn-item" wx:for="{{result.avoidTips}}" wx:key="*this">
+          <view class="info-dot warn"></view>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="safe-bottom inline-actions">
+      <button class="btn {{result.riskLevel === 'high' ? 'coral' : ''}}" bindtap="viewResult">查看完整建议</button>
+      <view class="disclaimer">{{result.disclaimer}}</view>
+    </view>
+  </view>
+
+  <view class="food-empty" wx:else>
+    <text class="title-md">可以先查这些</text>
+    <text class="body-copy">鸡胸肉、牛肉、南瓜、鸡蛋、三文鱼适合做熟制辅食；葡萄、巧克力、洋葱属于高风险食物。</text>
+  </view>
+</view>

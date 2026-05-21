@@ -1,0 +1,37 @@
+<view class="page records-page">
+  <view class="records-hero">
+    <view class="row">
+      <view>
+        <text class="fine-print">保存历史</text>
+        <text class="title-lg block">{{pet.name || '宠物'}}的 AI 建议记录</text>
+      </view>
+      <image class="avatar sm" src="{{pet.avatar}}" mode="aspectFill" />
+    </view>
+    <text class="body-copy">这里只保存你主动保存的健康或食物建议，方便下次查看，也方便就医前整理信息。</text>
+  </view>
+
+  <view class="archive-list" wx:if="{{records.length}}">
+    <view class="record archive-record" wx:for="{{records}}" wx:key="id" data-id="{{item.id}}" bindtap="openRecord">
+      <view class="record-icon">{{item.typeText}}</view>
+      <view class="record-main">
+        <view class="row record-head">
+          <text class="record-title">{{item.title}}</text>
+          <text class="pill {{item.riskLevel === 'medium' ? 'warn' : item.riskLevel === 'high' ? 'danger' : 'active'}}">{{item.riskText}}</text>
+        </view>
+        <text class="record-copy">{{item.createdAt}} · {{item.summary}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-card" wx:else>
+    <text class="title-md">还没有保存记录</text>
+    <text class="body-copy">生成 AI 健康建议或食物建议后，点击“保存到历史”，这里就会出现记录。</text>
+    <button class="btn" data-url="/pages/home/home" bindtap="switchMain">回首页提问</button>
+  </view>
+
+  <view class="simple-tabs">
+    <button data-url="/pages/home/home" bindtap="switchMain">首页</button>
+    <button class="active">记录</button>
+    <button data-url="/pages/profile/profile" bindtap="switchMain">我的</button>
+  </view>
+</view>
